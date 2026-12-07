@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for agreement-reminder-walkthrough.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cookbook/agreement-reminder-walkthrough.md
+/understand-web-ui-plugins-through-the-agreement-reminder:
+  en: 5a7ad37d5d8975ea
+  zh: c82dcbd5b33e8e92
+/understand-web-ui-plugins-through-the-agreement-reminder/summary:
+  en: 16cc012da8b9ecf3
+  zh: e3e40a08ab0a68ef
+/understand-web-ui-plugins-through-the-agreement-reminder/table-of-contents:
+  en: b67eb5bc8bfbc19b
+  zh: 9bccd6b174a30ed3
+/understand-web-ui-plugins-through-the-agreement-reminder/1-find-the-browser-entry-from-the-web-profile:
+  en: d918ff38dbce07c8
+  zh: 488ce2603bae0605
+/understand-web-ui-plugins-through-the-agreement-reminder/1-find-the-browser-entry-from-the-web-profile/create-observable-dialog-state:
+  en: 24fb306c619926c4
+  zh: b75ade7fb0c8a492
+/understand-web-ui-plugins-through-the-agreement-reminder/2-follow-a-sign-in-through-dismissal:
+  en: 9412f104d5e724da
+  zh: a487fe319926f140
+/understand-web-ui-plugins-through-the-agreement-reminder/3-build-the-next-plugin:
+  en: 62e2347880818296
+  zh: 4bfec53be606b7fa
+/understand-web-ui-plugins-through-the-agreement-reminder/4-client-store-functions-and-examples:
+  en: 6941749436409eb8
+  zh: 4b306aa323c0f9dd
+/understand-web-ui-plugins-through-the-agreement-reminder/4-client-store-functions-and-examples/store-and-publish-state-with-createsnapshotstore:
+  en: f640a076fffcfa51
+  zh: 712f44724a4d8e03
+/understand-web-ui-plugins-through-the-agreement-reminder/4-client-store-functions-and-examples/declare-slot-state-and-actions-with-definestore:
+  en: 37a49b8dc4f46846
+  zh: 3656f41769953a88
+/understand-web-ui-plugins-through-the-agreement-reminder/4-client-store-functions-and-examples/declare-slot-state-and-actions-with-definestore/register-the-store-with-a-slot-and-use-it-in-the-component:
+  en: 0f118485b2a5d2d7
+  zh: 6126311ff628bf8a
+/understand-web-ui-plugins-through-the-agreement-reminder/4-client-store-functions-and-examples/compare-selector-results-with-shallowequal:
+  en: aa998bf76940f03e
+  zh: c069dbdfb0900c15
+/understand-web-ui-plugins-through-the-agreement-reminder/4-client-store-functions-and-examples/notify-a-group-of-listeners-with-notifysubscribers:
+  en: b2df8b967c3f4860
+  zh: 208b9a629a4c526c

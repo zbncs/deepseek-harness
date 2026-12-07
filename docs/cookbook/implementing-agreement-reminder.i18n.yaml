@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for implementing-agreement-reminder.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cookbook/implementing-agreement-reminder.md
+/implement-the-agreement-reminder-after-sign-in:
+  en: 7857b0dda3135f47
+  zh: f31b7c5308df3516
+/implement-the-agreement-reminder-after-sign-in/summary:
+  en: fbc8c414db015c86
+  zh: e95765250ec076b1
+/implement-the-agreement-reminder-after-sign-in/table-of-contents:
+  en: 60ffb43fec7359c4
+  zh: 912303eadfd9db7b
+/implement-the-agreement-reminder-after-sign-in/1-prepare-the-host-and-client-entries:
+  en: 2a95949c08a6996d
+  zh: 3d81770b6b951cab
+/implement-the-agreement-reminder-after-sign-in/2-add-the-plugin-to-the-web-profile:
+  en: bc8d5994934c0f38
+  zh: f20f6f9be641d0a4
+/implement-the-agreement-reminder-after-sign-in/3-prepare-client-copy-and-state:
+  en: c2e0e8960049f7b4
+  zh: 37eb445751c8e1eb
+/implement-the-agreement-reminder-after-sign-in/4-listen-for-account-updates-and-decide-when-to-open:
+  en: a0210b1c31ffdf5a
+  zh: 05250cde7cad487b
+/implement-the-agreement-reminder-after-sign-in/5-register-the-global-slot-and-connect-react:
+  en: b0e050c1aebb6f8b
+  zh: df5ec065ef3ea0cc
+/implement-the-agreement-reminder-after-sign-in/6-render-and-dismiss-the-dialog:
+  en: de0550444eb4753c
+  zh: 8cc7b36dc939ccd4
+/implement-the-agreement-reminder-after-sign-in/7-verify-and-troubleshoot:
+  en: a845146cc8600688
+  zh: 7664a6d2e190bcb2

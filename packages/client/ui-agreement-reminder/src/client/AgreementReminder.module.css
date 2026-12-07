@@ -1,0 +1,4 @@
+.link {
+  color: var(--dsw-alias-link);
+  text-decoration: underline;
+}

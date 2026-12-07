@@ -122,7 +122,7 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
     if (root !== undefined) await rm(root, { recursive: true, force: true })
   })
 
-  it('signs in through a themed tab and recovers both avatars on a later Settings entry', async () => {
+  it('shows the terms after sign-in and recovers both avatars on a later Settings entry', async () => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 960 }, locale: 'en-US', colorScheme: 'dark' })
     onTestFinished(() => context.close())
     const page = await context.newPage()
@@ -130,6 +130,8 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
     onTestFailed(() => saveFailureShot(page, 'web-e2e-account-login'))
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     const menu = page.getByRole('button', { name: 'Account menu', exact: true })
+    const reminder = page.getByRole('dialog', { name: 'DeepSeek terms of use', exact: true })
+    expect(await reminder.count()).toBe(0)
     await menu.click()
     const tab = context.waitForEvent('page')
     const callback = context.waitForEvent('request', request => new URL(request.url()).pathname === '/oauth/callback')
@@ -140,6 +142,16 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
     expect(await authorization.evaluate(() => window.opener === null)).toBe(true)
     await expect.poll(() => menu.textContent(), { timeout: 30_000 }).toBe('Web User')
 
+    await reminder.waitFor()
+    const terms = reminder.getByRole('link', { name: 'Read the terms of use' })
+    expect(await terms.getAttribute('href')).toBe('https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html')
+    const acknowledge = reminder.getByRole('button', { name: 'Got it' })
+    const reminderSnapshot = `${await reminder.getByRole('heading').innerText()} | ${await terms.innerText()} | ${await acknowledge.innerText()}`
+    await page.keyboard.press('Tab')
+    expect(await reminder.evaluate(element => element.contains(document.activeElement))).toBe(true)
+    await acknowledge.click()
+    await reminder.waitFor({ state: 'detached' })
+
     const pageOrigin = new URL(scaffold.authenticatedUrl).origin
     expect(platform.inits).toHaveLength(1)
     expect(platform.inits[0]).toMatchObject({ login_source: 'web', redirect_uri: `${pageOrigin}/oauth/callback` })
@@ -149,7 +161,7 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
     await expect.poll(platform.avatarRequests).toBe(1)
     await menu.locator('[data-avatar-status="failed"]').waitFor()
     expect(await menu.locator('img').count()).toBe(0)
-    const states: string[] = []
+    const states = [reminderSnapshot]
     let expectedLists = 1
     const capture = async (stage: string): Promise<void> => {
       await expect.poll(platform.notificationLists).toBe(expectedLists)
@@ -211,6 +223,9 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
     await expect.poll(() => account.locator('img').count()).toBe(1)
     await capture('Settings entry after rendered failure')
     await compareOrRefreshGolden(AVATAR_EXPECTED, states.join('\n'), MODE)
+    await page.reload({ waitUntil: 'load' })
+    await expect.poll(() => menu.textContent()).toBe('Web User')
+    expect(await reminder.count()).toBe(0)
     expect(console.pageErrors).toEqual([])
     await context.close()
   }, 90_000)
