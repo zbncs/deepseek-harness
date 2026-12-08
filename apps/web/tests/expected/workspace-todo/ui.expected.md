@@ -1,0 +1,21 @@
+- region "Todo list":
+  - heading "Todo list" [level=1]
+  - textbox "New task"
+  - button "Add task" [disabled]
+  - searchbox "Search tasks"
+  - list:
+    - listitem:
+      - checkbox "Review README.md"
+      - text: Review README.md
+      - button "Edit task"
+      - button "Delete task"
+    - listitem:
+      - checkbox "Set up the workspace" [checked]
+      - text: Set up the workspace
+      - button "Edit task"
+      - button "Delete task"
+    - listitem:
+      - checkbox "Review release notes" [checked]
+      - text: Review release notes
+      - button "Edit task"
+      - button "Delete task"
