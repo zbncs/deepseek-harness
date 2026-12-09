@@ -1,14 +1,15 @@
-/** Copy for the Todo navigation entries and page. */
+/** 待办导航入口与页面的文案。 */
 import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
+// 把命名空间登记到全局文案映射，页面即可用 t('workspaceTodo.xxx') 且受类型检查。
 declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
-    /** Workspace Todo controls and feedback. */
+    /** 工作区待办的控制与反馈文案。 */
     workspaceTodo: keyof typeof en
   }
 }
 
-/** English Todo copy. */
+/** 英文待办文案（同时作为 key 与类型的基准）。 */
 export const en = {
   title: 'Todo list',
   newTitle: 'New task',
@@ -27,7 +28,7 @@ export const en = {
   retry: 'Retry',
 } as const
 
-/** Simplified Chinese Todo copy. */
+/** 简体中文待办文案，必须覆盖英文词典的全部 key。 */
 export const zh: Record<keyof typeof en, string> = {
   title: '待办清单',
   newTitle: '新待办事项',

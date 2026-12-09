@@ -1,3 +1,4 @@
+/* 页面外壳：填满面板，内容超出时允许滚动。 */
 .page {
   flex: 1 1 auto;
   min-width: 0;
@@ -7,27 +8,32 @@
   color: var(--dsw-alias-label-primary);
 }
 
+/* 内容列：限制最大宽度并水平居中。 */
 .content {
   max-width: 640px;
   margin-inline: auto;
 }
 
+/* macOS 主面板模式下，额外留出顶部标题栏/刘海的高度。 */
 :global([data-platform='darwin']) .page[data-todo-main-panel] {
   padding-top: calc(24px + var(--dsh-frame-top-clearance, 0px));
 }
 
+/* 页面标题。 */
 .heading {
   margin: 0 0 16px;
   font-size: 18px;
   font-weight: 500;
 }
 
+/* 新建与搜索控件区：纵向排列。 */
 .controls {
   display: grid;
   gap: 8px;
   margin-block-end: 12px;
 }
 
+/* 行内横向布局的公共基础：表单、待办行、操作区、提示条。 */
 .form,
 .row,
 .actions,
@@ -37,6 +43,7 @@
   gap: 8px;
 }
 
+/* 需要占据剩余宽度并允许收缩的元素。 */
 .form,
 .field,
 .task,
@@ -45,37 +52,44 @@
   min-width: 0;
 }
 
+/* 提交按钮与操作区不参与伸缩。 */
 .form > button,
 .actions {
   flex: none;
 }
 
+/* 待办列表：去掉默认的列表样式。 */
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* 单行待办：保证点击区域高度，并用底部分隔线区分。 */
 .row {
   min-height: 44px;
   padding: 6px 0;
   border-block-end: 1px solid var(--dsw-alias-border-l3);
 }
 
+/* 长标题允许在任意位置换行，避免撑破布局。 */
 .task,
 .completed {
   overflow-wrap: anywhere;
 }
 
+/* 已完成项：使用次要文字色并加删除线。 */
 .completed {
   color: var(--dsw-alias-label-secondary);
   text-decoration: line-through;
 }
 
+/* 行内操作按钮紧凑排列。 */
 .actions {
   gap: 2px;
 }
 
+/* 错误或提示条。 */
 .notice {
   flex-wrap: wrap;
   margin-block: 8px;
@@ -83,12 +97,14 @@
   font-size: 13px;
 }
 
+/* 空状态提示。 */
 .empty {
   margin-block: 20px;
   color: var(--dsw-alias-label-secondary);
   font-size: 13px;
 }
 
+/* 加载骨架屏：纵向排列的占位条。 */
 .skeleton {
   display: grid;
   gap: 8px;
