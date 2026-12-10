@@ -1,0 +1,30 @@
+# Dependencies and vendored pinned sources are never reformatted.
+node_modules/
+vendor/
+
+# Build, coverage, and tool output.
+lib/
+dist/
+dist-exe/
+/coverage/
+.cache/
+.artifacts/
+.dsh-build/
+.dsh-report/
+.ui-review/
+website/.vitepress/
+apps/web/dist/
+apps/desktop/.desktop-build/
+apps/desktop/.desktop-dev/
+*.tsbuildinfo
+pnpm-lock.yaml
+
+# Recorded sessions and fixtures are byte- or structure-sensitive input; the
+# snapshot suites compare them exactly, so formatting them breaks replay.
+snapshots/
+**/fixtures/
+**/__snapshots__/
+**/testdata/
+
+# Archived agent notes are frozen by policy.
+.agents/notes/archived/

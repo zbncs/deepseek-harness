@@ -1,7 +1,6 @@
 /** 主区域与右侧边栏标签页共用的待办页面。 */
-import { useCallback, useState, type ChangeEvent, type ReactNode } from 'react'
-import type { UseResource } from '@deepseek-ai/dsh-client-resources/client'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
+import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import {
   Button,
   Checkbox,
@@ -14,15 +13,13 @@ import {
   Input,
   Tooltip,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { TODO_TITLE_LIMIT, type TodoChange, type TodoId, type TodoItem } from '../types.ts'
-// TODO_ADDRESS 是共享列表的资源地址；TodoCommands 是页面可调用的 Host 命令。
-import { TODO_ADDRESS, type TodoCommands } from './resource.ts'
+import { TODO_TITLE_LIMIT, type TodoChange, type TodoId, type TodoItem, type TodoListSnapshot } from '../types.ts'
+import { requestList } from './request-list.ts'
 // 引入本地化命名空间声明，使 PropsLocale<'workspaceTodo'> 的文案 key 受类型检查。
 import type {} from './locales.ts'
 import css from './TodoPage.module.css'
 
-/** 页面属性：本地化文案 + 注入的 Host 命令 + 资源读取 Hook。 */
-type Props = PropsLocale<'workspaceTodo'> & InjectFace<TodoCommands> & { readonly useResource: UseResource }
+type Props = PropsLocale<'workspaceTodo'>
 /** 正在行内编辑的条目：id 定位行，title 保存编辑中的临时标题。 */
 type TodoEdit = { readonly id: TodoId; readonly title: string }
 /** 提交一次变更；onSuccess 仅在 Host 确认变更后执行。 */
@@ -39,7 +36,7 @@ type TodoRowProps = PropsLocale<'workspaceTodo'> & {
 
 /**
  * 渲染带主面板桌面留白的主区域待办页面。
- * @param props - 本地化文案、资源 Hook 与 Host 命令。
+ * @param props - 本地化文案。
  * @returns 主面板内容。
  */
 export function TodoMainPanel(props: Props): ReactNode {
@@ -56,19 +53,31 @@ function focusEdit(element: HTMLInputElement | null): void {
 function TodoRow({ t, item, editTitle, busy, enabled, setEdit, submit }: TodoRowProps): ReactNode {
   const { id, title, completed } = item
   // 进入编辑：把当前标题复制为编辑草稿。
-  const startEdit = useCallback(() => { setEdit({ id, title }) }, [id, title, setEdit])
+  const startEdit = useCallback(() => {
+    setEdit({ id, title })
+  }, [id, title, setEdit])
   // 取消编辑：清空编辑草稿，回到展示态。
-  const cancelEdit = useCallback(() => { setEdit(undefined) }, [setEdit])
+  const cancelEdit = useCallback(() => {
+    setEdit(undefined)
+  }, [setEdit])
   // 把输入框内容同步到编辑草稿。
-  const changeEditTitle = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    setEdit({ id, title: event.currentTarget.value })
-  }, [id, setEdit])
+  const changeEditTitle = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setEdit({ id, title: event.currentTarget.value })
+    },
+    [id, setEdit],
+  )
   // 勾选或取消勾选时提交 complete 变更。
-  const toggleCompleted = useCallback((checked: boolean) => {
-    void submit({ kind: 'complete', id, completed: checked })
-  }, [id, submit])
+  const toggleCompleted = useCallback(
+    (checked: boolean) => {
+      void submit({ kind: 'complete', id, completed: checked })
+    },
+    [id, submit],
+  )
   // 删除该条目。
-  const deleteTask = useCallback(() => { void submit({ kind: 'delete', id }) }, [id, submit])
+  const deleteTask = useCallback(() => {
+    void submit({ kind: 'delete', id })
+  }, [id, submit])
 
   return (
     <li className={css.row}>
@@ -139,18 +148,35 @@ function TodoRow({ t, item, editTitle, busy, enabled, setEdit, submit }: TodoRow
 
 /**
  * 渲染 Host 列表，包含新建表单与行内操作。
- * @param props - 本地化文案、资源 Hook 与 Host 命令。
+ * @param props - 本地化文案与可选的主面板布局。
  * @returns 待办列表视图。
  */
 export function TodoPage({
   t,
-  useResource,
-  reload,
-  change,
   mainPanel,
 }: Props & { readonly mainPanel?: boolean }): ReactNode {
-  // 订阅共享资源；主面板与右侧边栏读的是同一份数据。
-  const list = useResource<'workspace-todo'>(TODO_ADDRESS)
+  const [snapshot, setSnapshot] = useState<TodoListSnapshot>()
+  const [readFailed, setReadFailed] = useState(false)
+  const [readAttempt, setReadAttempt] = useState(0)
+  const pendingWrite = useRef<AbortController>(null)
+  useEffect(() => {
+    const read = new AbortController()
+    void requestList(read.signal).then((result) => {
+      if (read.signal.aborted) return
+      setSnapshot(result)
+      setReadFailed(result === undefined)
+    })
+    return () => {
+      read.abort()
+      pendingWrite.current?.abort()
+      pendingWrite.current = null
+    }
+  }, [readAttempt])
+
+  const reload = useCallback(() => {
+    setReadFailed(false)
+    setReadAttempt(attempt => attempt + 1)
+  }, [])
   // 新建表单的输入草稿。
   const [newTitle, setNewTitle] = useState('')
   // 搜索关键词。
@@ -162,27 +188,41 @@ export function TodoPage({
   // 上一次写请求是否失败。
   const [failed, setFailed] = useState(false)
   // 列表数据；快照到达前为空数组。
-  const items = list.value?.items ?? []
+  const items = snapshot?.items ?? []
   // 搜索词统一转小写，做大小写不敏感的包含匹配。
   const term = query.trim().toLowerCase()
   const visible = items.filter(item => item.title.toLowerCase().includes(term))
   // 尚无快照且未失败，说明仍在首次加载。
-  const loading = list.value === undefined && list.status !== 'failed'
+  const loading = snapshot === undefined && !readFailed
   // 只有拿到快照且没有在途请求时才允许操作。
-  const enabled = !busy && list.value !== undefined
+  const enabled = !busy && snapshot !== undefined
 
   // 统一的写请求入口：置忙、清错、提交，Host 确认后才执行成功回调。
-  const submit = useCallback<SubmitTodo>(async (operation, onSuccess) => {
-    if (!enabled) return
-    setBusy(true)
-    setFailed(false)
-    try {
-      if (await change(operation)) onSuccess?.()
-      else setFailed(true)
-    } finally {
-      setBusy(false)
-    }
-  }, [enabled, change])
+  const submit = useCallback<SubmitTodo>(
+    async (operation, onSuccess) => {
+      if (!enabled || pendingWrite.current !== null) return
+      const write = new AbortController()
+      pendingWrite.current = write
+      setBusy(true)
+      setFailed(false)
+      try {
+        const result = await requestList(write.signal, operation)
+        if (write.signal.aborted) return
+        if (result === undefined) {
+          setFailed(true)
+          return
+        }
+        setSnapshot(result)
+        onSuccess?.()
+      } finally {
+        if (pendingWrite.current === write) {
+          pendingWrite.current = null
+          setBusy(false)
+        }
+      }
+    },
+    [enabled],
+  )
 
   // 受控输入：记录新建标题草稿。
   const onChangeTitle = useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -205,7 +245,10 @@ export function TodoPage({
             onSubmit={(event) => {
               event.preventDefault()
               const title = newTitle.trim()
-              if (title !== '') void submit({ kind: 'add', title }, () => { setNewTitle('') })
+              if (title !== '')
+                void submit({ kind: 'add', title }, () => {
+                  setNewTitle('')
+                })
             }}
           >
             <Input
@@ -248,7 +291,7 @@ export function TodoPage({
           </div>
         )}
         {/* 读取失败时显示错误提示与重试按钮。 */}
-        {list.status === 'failed' && (
+        {readFailed && (
           <div className={css.notice} role="alert">
             {t('readError')}
             <Button size="sm" variant="outline" onClick={reload}>
@@ -263,7 +306,7 @@ export function TodoPage({
           </p>
         )}
         {/* 拿到快照后渲染列表；区分“列表为空”和“搜索无结果”。 */}
-        {list.value !== undefined &&
+        {snapshot !== undefined &&
           (visible.length === 0 ? (
             <p className={css.empty} role="status">
               {t(items.length === 0 ? 'empty' : 'noMatches')}

@@ -2,18 +2,30 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-silder-todo-list/README.md
+/:
+  en: 9350b1ad718f08cb
+  zh: bab55e2d00b9646f
 /deepseek-ai-dsh-client-ui-silder-todo-list:
   en: 70228fcb481a012c
-  zh: a3f6fc7ef15d4ba5
+  zh: d317245a9c10ad3e
 /deepseek-ai-dsh-client-ui-silder-todo-list/summary:
-  en: cfca75e2e3630cb3
-  zh: 9bb9e8005c2aad7c
+  en: 935b1d4e02f2c35e
+  zh: ee71cbf13c324b59
+/deepseek-ai-dsh-client-ui-silder-todo-list/table-of-contents:
+  en: 7b7d92ccd58962c8
+  zh: 468dfdacb9a9f368
 /deepseek-ai-dsh-client-ui-silder-todo-list/host-storage:
-  en: b10aa9ab8125f5f4
-  zh: 8b71c8105c12cb87
+  en: 7d0780e6e34dec0f
+  zh: 4ff1bfa62403ae03
 /deepseek-ai-dsh-client-ui-silder-todo-list/model-experience:
   en: b7ee8ed0d4f80be6
-  zh: 7acc46e199da3c5f
+  zh: def052c36cde6e33
 /deepseek-ai-dsh-client-ui-silder-todo-list/model-experience/kv-cache-effect:
   en: 356037a591d9e37d
-  zh: 945a34692fcadf16
+  zh: 1361909f9a3d93ab
+/deepseek-ai-dsh-client-ui-silder-todo-list/known-limitations-and-deferred-work:
+  en: a8f8bb2d117ba116
+  zh: 4c083e8dc0e23ef7
+/deepseek-ai-dsh-client-ui-silder-todo-list/known-limitations-and-deferred-work/dev-note:
+  en: c0f134eebc0f9763
+  zh: 7f07c431ad6c8466

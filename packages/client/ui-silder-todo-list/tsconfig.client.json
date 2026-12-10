@@ -9,9 +9,7 @@
   "references": [
     { "path": "../../../vendor/cordis" },
     { "path": "../../util/brand" },
-    { "path": "../../typert/protocol" },
     { "path": "../locale/tsconfig.client.json" },
-    { "path": "../resources" },
     { "path": "../ui-layout" },
     { "path": "../ui-primitives" },
     { "path": "../ui-renderer" },
