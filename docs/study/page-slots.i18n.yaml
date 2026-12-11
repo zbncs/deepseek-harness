@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for page-slots.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/study/page-slots.md
+/deepseek-harness-page-slots:
+  en: daa7f4e9603a0984
+  zh: 5fa7b7f79d5f18f2
+/deepseek-harness-page-slots/summary:
+  en: ae3550102259f5b3
+  zh: c25dae057b79bc12
+/deepseek-harness-page-slots/table-of-contents:
+  en: 606bf171fae2e0e4
+  zh: f7a9d0924fdd5d67
+/deepseek-harness-page-slots/where-slots-come-from:
+  en: bbc7e747b01f6f24
+  zh: 06da8e027990628f
+/deepseek-harness-page-slots/trace-the-todo-page:
+  en: 0ce4dabe1b5c870b
+  zh: 3e78c110b5362904
+/deepseek-harness-page-slots/common-slots:
+  en: 857abb73f11e60e7
+  zh: 7c05877eb4d617e0
+/deepseek-harness-page-slots/look-up-and-troubleshoot-slots:
+  en: f6a9b5b4524ae2dc
+  zh: 2536f36901ceb6e5
