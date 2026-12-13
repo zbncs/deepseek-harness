@@ -48,3 +48,5 @@ None. The list does not contribute model input.
 ### Dev Note
 
 The page reads the authenticated Host route directly instead of registering a shared client resource. A mount read or a confirmed `POST` replaces the page snapshot, and unmounting aborts in-flight reads and writes.
+
+[Follow the sidebar registration and request flow](../../../docs/study/sidebar-todo-demo.md)

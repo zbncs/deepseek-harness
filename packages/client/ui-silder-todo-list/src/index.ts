@@ -14,7 +14,7 @@ export const inject = ['connection']
 export function apply(ctx: Context): void {
   // 内存存储：id -> 条目；插件卸载后即丢失。
   const items = new Map<TodoItem['id'], TodoItem>()
-  // 单调递增的修订号，客户端据此丢弃乱序到达的旧快照。
+  // 修订号只在当前 Host 实例内递增，重启后从零开始。
   let revision = 0
   // 创建并写入一条待办，id 由 Host 分配。
   const add = (title: string, completed: boolean): void => {

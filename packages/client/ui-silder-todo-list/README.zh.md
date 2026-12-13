@@ -51,3 +51,5 @@ kind: "package-reference"
 ### 开发备注
 
 页面直接读取需要认证的 Host 路由，不再注册共享的 client 资源。挂载时的读取或 Host 确认的 `POST` 会替换页面快照；卸载页面会中止进行中的读取和写入。
+
+[从右侧栏入口追踪待办列表的请求与渲染](../../../docs/study/sidebar-todo-demo.zh.md)

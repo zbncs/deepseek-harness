@@ -1,7 +1,7 @@
 /** 待办导航入口与页面的文案。 */
 import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
-// 把命名空间登记到全局文案映射，页面即可用 t('workspaceTodo.xxx') 且受类型检查。
+// 把命名空间登记到全局文案映射，页面即可用 t('title') 且受类型检查。
 declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** 工作区待办的控制与反馈文案。 */

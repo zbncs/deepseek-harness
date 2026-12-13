@@ -7,7 +7,7 @@ import { connectFreshWorkspace, newEnglishPage } from './support.ts'
 
 const todoExpected = fileURLToPath(new URL('./expected/workspace-todo/ui.expected.md', import.meta.url))
 
-it('reads and changes the Host Todo list through the left navigation', async () => {
+it('reads and changes the Host Todo list through the right sidebar', async () => {
   const scaffold = await launchWebScaffold()
   let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined
   try {
@@ -16,9 +16,18 @@ it('reads and changes the Host Todo list through the left navigation', async () 
     await page.goto(scaffold.authenticatedUrl)
     const endpoint = '**/api/workspace-todo'
     await page.route(endpoint, route => route.fulfill({ status: 503 }), { times: 1 })
-    const open = () => page.getByRole('button', { name: 'Todo list', exact: true }).click()
-    await open()
+    await connectFreshWorkspace(page, scaffold.workspaceCwd)
     const list = page.getByRole('region', { name: 'Todo list' })
+    const open = async () => {
+      const expand = page.locator('[data-sidebar-right-expand]')
+      const entry = page.locator('[data-sidebar-right-guide-entry="workspace-todo"]')
+      await expand.or(entry).or(list).first().waitFor()
+      if (await expand.isVisible()) await expand.click()
+      await entry.or(list).first().waitFor()
+      if (await entry.isVisible()) await entry.click()
+      await list.waitFor()
+    }
+    await open()
     const form = list.getByRole('textbox', { name: 'New task' })
     const taskName = 'Write release notes'
     const editedName = 'Review release notes'
@@ -51,7 +60,7 @@ it('reads and changes the Host Todo list through the left navigation', async () 
     await search.clear()
 
     await page.reload()
-    if (!(await list.isVisible())) await open()
+    await open()
     await edited.waitFor()
     expect(await edited.isChecked()).toBe(true)
 
@@ -70,12 +79,6 @@ it('reads and changes the Host Todo list through the left navigation', async () 
     await page.setViewportSize({ width: 1680, height: 1000 })
     await page.emulateMedia({ colorScheme: null })
 
-    await connectFreshWorkspace(page, scaffold.workspaceCwd)
-    await page.locator('[data-sidebar-right-expand]').click()
-    const entries = page.locator('[data-sidebar-right-guide-entry]')
-    await expect.poll(() => entries.first().getAttribute('data-sidebar-right-guide-entry')).toBe('workspace-todo')
-    await entries.first().click()
-    await edited.waitFor()
     expect(await edited.isChecked()).toBe(true)
     await compareOrRefreshGolden(todoExpected,
       await captureStableAria(page, 'section[aria-label="Todo list"]', scaffold.workspaceCwd), webSnapshotMode())
@@ -84,7 +87,7 @@ it('reads and changes the Host Todo list through the left navigation', async () 
     await list.getByRole('listitem').filter({ hasText: editedName }).getByRole('button', { name: 'Delete task' }).click()
     await edited.waitFor({ state: 'hidden' })
     await page.reload()
-    if (!(await list.isVisible())) await open()
+    await open()
     await list.getByRole('checkbox', { name: 'Review README.md' }).waitFor()
     expect(await edited.count()).toBe(0)
   } finally {

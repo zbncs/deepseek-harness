@@ -14,11 +14,6 @@
   margin-inline: auto;
 }
 
-/* macOS 主面板模式下，额外留出顶部标题栏/刘海的高度。 */
-:global([data-platform='darwin']) .page[data-todo-main-panel] {
-  padding-top: calc(24px + var(--dsh-frame-top-clearance, 0px));
-}
-
 /* 页面标题。 */
 .heading {
   margin: 0 0 16px;
